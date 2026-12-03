@@ -137,12 +137,19 @@ h1,h2,h3 { font-weight: 400; line-height: 1.07; }
 #open-mysteries { border: 1px solid var(--line); border-radius: 5px; background: #f1eee6; }
 .library-button svg { width: 19px; height: 19px; }
 main { padding-block: var(--page-gap) max(var(--page-gap), env(safe-area-inset-bottom)); }
+.feedback { display: block; width: fit-content; margin: 0 auto; padding: .3rem .6rem; font-size: .8rem; line-height: 1rem; color: var(--muted); }
+.feedback:hover, .feedback:focus-visible { color: var(--ink); }
+.mystery-page .feedback { margin-top: 1.5rem; }
 .reader {
-  --available-height: calc(100dvh - var(--mast-height) - 1px - var(--page-gap) - max(var(--page-gap), env(safe-area-inset-bottom)));
+  --available-height: calc(100dvh - var(--mast-height) - 1px - var(--page-gap) - max(var(--page-gap), env(safe-area-inset-bottom)) - var(--feedback-space, 1.6rem));
   display: grid;
   grid-template: "beads focus" auto "beads prayers" 1fr "beads nav" auto / minmax(0,.67fr) minmax(0,1.33fr);
   min-height: min(45rem, var(--available-height));
   border: 1px solid #cbc9be; border-radius: 10px; background: #fffdf7; box-shadow: 0 5px 20px #34332b08;
+}
+@media screen and (max-height: 610px) {
+  /* Keep the prayer controls on screen even when the footer needs more room. */
+  .reader { --feedback-space: 0px; }
 }
 .art-panel { grid-area: beads; position: relative; display: grid; place-items: center; border-radius: 9px 0 0 9px; color: #f4e5c4; background: radial-gradient(ellipse at 40% 25%, #2d4a5f, #203847 55%, #142935); }
 .art-panel::before { content: ''; position: absolute; inset: 7px; border: 1px solid #baaa824d; border-radius: 4px; pointer-events: none; }
@@ -338,7 +345,7 @@ footer { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 1.15rem 1rem;
 @media print {
   .reader, main { display: block; min-height: 0; padding: 0; border: 0; box-shadow: none; width: 100%; }
   .reading-content[hidden], .prayer-step[hidden] { display: block !important; }
-  .art-panel, .mystery-focus, .controls, .mast-actions, .completion, .expand-passage, dialog { display: none !important; }
+  .art-panel, .mystery-focus, .controls, .mast-actions, .completion, .expand-passage, .feedback, dialog { display: none !important; }
   .prayer-step { break-inside: avoid; padding-block: .75rem; }
   .verses { max-height: none; overflow: visible; }
 }
@@ -364,6 +371,7 @@ footer { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 1.15rem 1rem;
       <a class="selection" href="https://www.usccb.org/how-to-pray-the-rosary">Scripture selection · USCCB</a>
     </section>
   </article>
+  <a class="feedback" href="https://github.com/MaraAlexeev/rosary-companion/issues" target="_blank" rel="noopener" aria-label="Leave feedback on GitHub Issues (opens in a new tab)">Leave feedback</a>
 </main>
 </body>
 </html>
