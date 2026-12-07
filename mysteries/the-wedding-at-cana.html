@@ -167,14 +167,6 @@ main { padding-block: var(--page-gap) max(var(--page-gap), env(safe-area-inset-b
 .reading-panel { grid-area: prayers; min-width: 0; padding: clamp(.8rem, 2.1dvh, 1.5rem) var(--inset) .7rem; }
 .prayer-step h2, .completion h2 { margin: .2rem 0 .3rem; font-size: clamp(1.65rem, 3.1vw, 2.45rem); letter-spacing: -.028em; }
 .prayer-step h2 small { display: inline-block; color: var(--muted); font-size: 1rem; letter-spacing: 0; }
-@media screen {
-  .prayer-step h2 .hail-count { margin-left: .24em; font-size: .73em; color: var(--ink); white-space: nowrap; }
-  .hail-count span {
-    display: inline-grid; place-items: center; vertical-align: middle; margin: 0 .16em .14em 0;
-    width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--navy); color: white;
-    font-size: 1.25em; line-height: 1; box-shadow: 0 0 0 2px #fffdf7, 0 0 0 3px #bb8744;
-  }
-}
 .instruction { color: var(--muted); font-size: 1.04rem; line-height: 1.22; margin-bottom: .6rem; }
 .prayer-text { font-size: clamp(1.24rem, 2vw, 1.53rem); line-height: 1.3; }
 .prayer-step[data-prayer="creed"] .prayer-text { font-size: clamp(1.15rem, 2.3dvh, 1.36rem); }
@@ -191,11 +183,7 @@ main { padding-block: var(--page-gap) max(var(--page-gap), env(safe-area-inset-b
   box-shadow: 0 0 0 1px #fffdf7, 0 0 0 2px #835323;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hail-count span { animation: mark-count .65s ease-out; }
   #hail-beads .current { animation: mark-bead .55s ease-out; }
-  @keyframes mark-count {
-    from { background: #915a1e; box-shadow: 0 0 0 8px #e8bb6659; transform: scale(1.12); }
-  }
   @keyframes mark-bead { from { transform: scale(1.85); } }
 }
 .arrows { display: flex; gap: .5rem; }
